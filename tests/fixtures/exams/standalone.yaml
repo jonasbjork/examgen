@@ -1,0 +1,16 @@
+schema_version: 1
+exam:
+  id: synthetic-standalone
+  title: Självständig tenta
+  language: sv-SE
+questions:
+  - id: X-001
+    type: single_choice
+    points: 2
+    question: Vilket kommando visar aktuell arbetskatalog?
+    options:
+      - id: a
+        text: ls
+      - id: b
+        text: pwd
+    correct: b

@@ -1,0 +1,254 @@
+# Syntetisk exempelbank. Frågorna är påhittade och är inte en riktig tenta.
+# Poängreglerna är valda så att banken kan exporteras till både QTI och Markdown.
+schema_version: 1
+
+bank:
+  id: linux-basics
+  title: Grundläggande Linux (exempel)
+  author: Karoshi AB
+  organization: Karoshi AB
+  language: sv-SE
+  version: "1.0.0"
+  description: Exempelbank som visar alla åtta frågetyper.
+
+questions:
+  - id: EX-001
+    type: single_choice
+    points: 2
+    category: filesystems
+    difficulty: basic
+    bloom: remember
+    learning_outcomes: [K1]
+    tags: [linux, filsystem]
+    estimated_time: 30
+    question: Vilket kommando visar aktuell arbetskatalog?
+    options:
+      - id: a
+        text: ls
+      - id: b
+        text: pwd
+      - id: c
+        text: cd
+      - id: d
+        text: whoami
+    correct: b
+    explanation: "`pwd` visar sökvägen till aktuell arbetskatalog."
+
+  - id: EX-002
+    type: single_choice
+    points: 2
+    category: filesystems
+    difficulty: intermediate
+    bloom: apply
+    tags: [linux, skript]
+    estimated_time: 60
+    question: |
+      Studera följande Bash-skript:
+
+      ```bash
+      for i in {1..5}; do
+          echo "$i"
+      done
+      ```
+
+      Hur många gånger körs kommandot `echo`?
+    options:
+      - id: a
+        text: "4"
+      - id: b
+        text: "5"
+      - id: c
+        text: "6"
+    correct: b
+
+  - id: EX-003
+    type: true_false
+    points: 1
+    category: filesystems
+    difficulty: basic
+    question: Katalogen `/etc` innehåller normalt systemets konfigurationsfiler.
+    correct: true
+
+  - id: EX-004
+    type: short_answer
+    points: 2
+    category: filesystems
+    difficulty: basic
+    question: Vilket kommando används för att skapa en katalog?
+    correct:
+      - mkdir
+    case_sensitive: true
+
+  - id: EX-005
+    type: ordering
+    points: 3
+    category: filesystems
+    difficulty: intermediate
+    scoring: all_or_nothing
+    question: Ordna stegen för att skapa och därefter läsa en ny fil.
+    items:
+      - Skapa en tom fil med touch.
+      - Skriv innehåll i filen och spara.
+      - Visa filens innehåll med cat.
+
+  - id: EX-006
+    type: multiple_choice
+    points: 3
+    category: processes
+    difficulty: basic
+    scoring: all_or_nothing
+    question: Vilka tre kommandon kan användas för att visa processer?
+    options:
+      - id: a
+        text: ps
+      - id: b
+        text: top
+      - id: c
+        text: chmod
+      - id: d
+        text: htop
+      - id: e
+        text: mkdir
+    correct: [a, b, d]
+
+  - id: EX-007
+    type: true_false
+    points: 1
+    category: processes
+    difficulty: basic
+    question: Processen med PID 1 startas normalt av systemets init-system.
+    correct: true
+
+  - id: EX-008
+    type: short_answer
+    points: 2
+    category: processes
+    difficulty: intermediate
+    question: Vilket kommando avslutar en process med en viss PID? Svara med kommandonamnet.
+    correct:
+      - kill
+    case_sensitive: true
+
+  - id: EX-009
+    type: single_choice
+    points: 2
+    category: processes
+    difficulty: intermediate
+    question: Vilken signal skickar `kill` som standard?
+    options:
+      - id: a
+        text: SIGKILL
+      - id: b
+        text: SIGHUP
+      - id: c
+        text: SIGTERM
+    correct: c
+
+  - id: EX-010
+    type: fill_blank
+    points: 4
+    category: permissions
+    difficulty: intermediate
+    scoring: all_or_nothing
+    question: |
+      Filbehörigheten `rwxr-xr--` motsvarar talet {{oktal}}. Användaren root har
+      normalt UID {{uid}}.
+    blanks:
+      oktal:
+        correct: ["754"]
+      uid:
+        correct: ["0"]
+
+  - id: EX-011
+    type: matching
+    points: 4
+    category: permissions
+    difficulty: basic
+    scoring: all_or_nothing
+    question: Matcha varje kommando med rätt funktion.
+    pairs:
+      - left: pwd
+        right: Visa aktuell katalog
+      - left: mkdir
+        right: Skapa katalog
+      - left: chmod
+        right: Ändra filbehörigheter
+      - left: chown
+        right: Ändra filens ägare
+
+  - id: EX-012
+    type: single_choice
+    points: 2
+    category: permissions
+    difficulty: basic
+    question: Vilket kommando ändrar en fils ägare?
+    options:
+      - id: a
+        text: chmod
+      - id: b
+        text: chown
+      - id: c
+        text: umask
+    correct: b
+
+  - id: EX-013
+    type: true_false
+    points: 1
+    category: permissions
+    difficulty: basic
+    question: Behörigheten `x` på en katalog krävs för att kunna gå in i den.
+    correct: true
+
+  - id: EX-014
+    type: single_choice
+    points: 2
+    category: permissions
+    difficulty: intermediate
+    question: Vad betyder behörigheten `0644` för en vanlig fil?
+    options:
+      - id: a
+        text: Ägaren kan läsa och skriva, övriga kan läsa.
+      - id: b
+        text: Alla kan läsa, skriva och köra.
+      - id: c
+        text: Endast ägaren kan läsa.
+    correct: a
+
+  - id: EX-015
+    type: essay
+    points: 6
+    category: containers
+    difficulty: advanced
+    bloom: understand
+    tags: [containrar]
+    question: |
+      Förklara skillnaden mellan en Linuxcontainer och en virtuell maskin.
+
+      Resonera kring operativsystemets kärna, isolering och lämpliga användningsområden.
+    assessment:
+      method: manual
+      criteria:
+        - description: Förklarar hur kärnan används.
+          points: 2
+        - description: Beskriver skillnader i isolering.
+          points: 2
+        - description: Motiverar lämpliga användningsområden.
+          points: 2
+      model_answer: |
+        En virtuell maskin kör ett eget operativsystem med egen kärna, medan Linuxcontainrar
+        normalt delar värdens kärna. Virtuella maskiner passar när olika operativsystem eller
+        stark isolering behövs; containrar passar för paketering och distribution av applikationer.
+
+  - id: EX-016
+    type: essay
+    points: 4
+    category: containers
+    difficulty: intermediate
+    question: Beskriv vad en containerbild (image) är och hur den skiljer sig från en container.
+    assessment:
+      method: manual
+      criteria:
+        - description: Beskriver bilden som en oföränderlig mall.
+          points: 2
+        - description: Beskriver containern som en körande instans.
+          points: 2

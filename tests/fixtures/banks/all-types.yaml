@@ -1,0 +1,102 @@
+schema_version: 1
+
+bank:
+  id: synthetic-all-types
+  title: Syntetisk bank med alla frågetyper
+  language: sv-SE
+  version: "1.0.0"
+
+questions:
+  - id: T-001
+    type: single_choice
+    points: 2
+    category: filesystems
+    difficulty: basic
+    question: Vilket kommando visar aktuell arbetskatalog?
+    options:
+      - id: a
+        text: ls
+      - id: b
+        text: pwd
+      - id: c
+        text: cd
+    correct: b
+    explanation: pwd visar sökvägen.
+
+  - id: T-002
+    type: multiple_choice
+    points: 3
+    category: processes
+    scoring: partial
+    question: Vilka kommandon visar processer?
+    options:
+      - id: a
+        text: ps
+      - id: b
+        text: top
+      - id: c
+        text: mkdir
+    correct: [a, b]
+
+  - id: T-003
+    type: true_false
+    points: 1
+    category: permissions
+    question: Användaren root har normalt UID 0.
+    correct: true
+
+  - id: T-004
+    type: short_answer
+    points: 2
+    category: filesystems
+    question: Vilket kommando skapar en katalog?
+    correct:
+      - mkdir
+
+  - id: T-005
+    type: essay
+    points: 4
+    category: containers
+    difficulty: advanced
+    question: Förklara skillnaden mellan container och virtuell maskin.
+    assessment:
+      method: manual
+      criteria:
+        - description: Förklarar kärnan.
+          points: 2
+        - description: Förklarar isolering.
+          points: 2
+
+  - id: T-006
+    type: fill_blank
+    points: 2
+    category: networking
+    question: |
+      DNS använder port {{port}} och SSH använder port {{ssh_port}}.
+      Kodexempel: `{{inte_en_lucka}}`
+    blanks:
+      port:
+        correct: ["53"]
+      ssh_port:
+        correct: ["22"]
+
+  - id: T-007
+    type: matching
+    points: 2
+    category: commands
+    question: Matcha kommando med funktion.
+    pairs:
+      - left: pwd
+        right: Visa katalog
+      - left: mkdir
+        right: Skapa katalog
+
+  - id: T-008
+    type: ordering
+    points: 3
+    category: scripting
+    question: Ordna stegen.
+    items:
+      - Skapa filen.
+      - Skriv i filen.
+      - Läs filen.

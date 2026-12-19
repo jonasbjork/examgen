@@ -1,0 +1,30 @@
+# Syntetisk tenta för manuell importkontroll i Moodle (se doc/compatibility.md).
+schema_version: 1
+
+exam:
+  id: kompat-moodle
+  title: Kompatibilitetstest Moodle
+  language: sv-SE
+  version: "1.0.0"
+  description: Syntetiskt testpaket. Innehåller inga riktiga tentafrågor.
+
+banks:
+  - bank.yaml
+
+selection:
+  - tags: [kompat]
+    count: 9
+
+settings:
+  duration: 30
+  attempts: 1
+  shuffle_questions: false
+  shuffle_answers: true
+  seed: 20261219
+
+grading:
+  type: percentage
+  thresholds:
+    IG: 0
+    G: 60
+    VG: 85

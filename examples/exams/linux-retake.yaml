@@ -1,0 +1,40 @@
+# Exempel på omtenta: samma urvalsregler men ett annat seed ger en annan likvärdig variant.
+schema_version: 1
+
+exam:
+  id: linux-retake
+  title: Omtentamen i grundläggande Linux (exempel)
+  organization: Karoshi AB
+  language: sv-SE
+  version: "1.0.0"
+  description: "Exempeltenta. Hjälpmedel: inga."
+
+banks:
+  - ../banks/linux-basics.yaml
+
+selection:
+  - category: filesystems
+    exclude_types: [essay]
+    count: 3
+  - category: processes
+    exclude_types: [essay]
+    count: 3
+  - category: permissions
+    exclude_types: [essay]
+    count: 4
+  - type: essay
+    count: 1
+
+settings:
+  duration: 60
+  attempts: 1
+  shuffle_questions: true
+  shuffle_answers: true
+  seed: 20270115
+
+grading:
+  type: percentage
+  thresholds:
+    IG: 0
+    G: 60
+    VG: 85

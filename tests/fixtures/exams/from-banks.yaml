@@ -1,0 +1,22 @@
+schema_version: 1
+exam:
+  id: synthetic-final
+  title: Syntetisk tenta
+  language: sv-SE
+banks:
+  - ../banks/all-types.yaml
+  - ../banks/small.yaml
+selection:
+  - category: filesystems
+    count: 2
+  - category: extra
+    count: 2
+settings:
+  duration: 60
+  seed: 20261219
+grading:
+  type: percentage
+  thresholds:
+    IG: 0
+    G: 60
+    VG: 85

@@ -1,0 +1,18 @@
+schema_version: 1
+bank:
+  id: small
+  title: Liten bank
+  language: sv-SE
+questions:
+  - id: S-001
+    type: true_false
+    points: 1
+    category: extra
+    question: Himlen är blå.
+    correct: true
+  - id: S-002
+    type: true_false
+    points: 1
+    category: extra
+    question: Gräset är rött.
+    correct: false

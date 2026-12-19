@@ -1,0 +1,150 @@
+# Syntetisk testbank för manuell importkontroll i Moodle (se doc/compatibility.md).
+# Poängreglerna är de som GIFT kan återge: partial för flerval och matchning,
+# skiftlägesokänsliga textsvar och högst en lucka per fråga. Ordering saknar GIFT-motsvarighet.
+# Innehållet är påhittat och får delas.
+schema_version: 1
+
+bank:
+  id: kompat-moodle
+  title: Kompatibilitetstest Moodle
+  language: sv-SE
+  version: "1.0.0"
+
+questions:
+  - id: MOODLE-001
+    type: single_choice
+    points: 2
+    category: kompat
+    tags: [kompat]
+    question: |
+      Studera följande Bash-skript:
+
+      ```bash
+      for i in {1..5}; do
+          echo "$i"
+      done
+      ```
+
+      Hur många gånger körs kommandot `echo`?
+    options:
+      - id: a
+        text: "4"
+      - id: b
+        text: "5"
+      - id: c
+        text: "6"
+      - id: d
+        text: Oändligt antal gånger
+    correct: b
+
+  - id: MOODLE-002
+    type: single_choice
+    points: 2
+    category: kompat
+    tags: [kompat]
+    question: "Vilket alternativ innehåller GIFT-specialtecken: kolon, rubrik # och {klammer}?"
+    options:
+      - id: a
+        text: "a = b ~ c"
+      - id: b
+        text: "{klammer} och # och : och \\ i klartext"
+      - id: c
+        text: Räksmörgås med smör, ål och öl
+      - id: d
+        text: "Tom & Jerry säger \"hej\""
+    correct: b
+
+  - id: MOODLE-003
+    type: multiple_choice
+    points: 3
+    category: kompat
+    tags: [kompat]
+    scoring: partial
+    question: Vilka tre kommandon kan användas för att visa processer?
+    options:
+      - id: a
+        text: ps
+      - id: b
+        text: top
+      - id: c
+        text: chmod
+      - id: d
+        text: htop
+      - id: e
+        text: mkdir
+    correct: [a, b, d]
+
+  - id: MOODLE-004
+    type: true_false
+    points: 1
+    category: kompat
+    tags: [kompat]
+    question: Användaren root har normalt UID 0.
+    correct: true
+
+  - id: MOODLE-005
+    type: true_false
+    points: 1
+    category: kompat
+    tags: [kompat]
+    question: Kommandot `pwd` skapar en ny katalog.
+    correct: false
+
+  - id: MOODLE-006
+    type: short_answer
+    points: 2
+    category: kompat
+    tags: [kompat]
+    question: Vilket säkerhetssystem ger Red Hat-baserade distributioner obligatorisk åtkomstkontroll?
+    correct:
+      - SELinux
+      - Security-Enhanced Linux
+    case_sensitive: false
+
+  - id: MOODLE-007
+    type: essay
+    points: 6
+    category: kompat
+    tags: [kompat]
+    question: |
+      Förklara skillnaden mellan en Linuxcontainer och en virtuell maskin.
+
+      Resonera kring operativsystemets kärna, isolering och lämpliga användningsområden.
+    assessment:
+      method: manual
+      criteria:
+        - description: Förklarar hur kärnan används.
+          points: 2
+        - description: Beskriver skillnader i isolering.
+          points: 2
+        - description: Motiverar lämpliga användningsområden.
+          points: 2
+
+  - id: MOODLE-008
+    type: fill_blank
+    points: 1
+    category: kompat
+    tags: [kompat]
+    question: |
+      DNS använder normalt port {{port}} för namnuppslagning.
+    blanks:
+      port:
+        correct: ["53"]
+        case_sensitive: false
+
+  - id: MOODLE-009
+    type: matching
+    points: 4
+    category: kompat
+    tags: [kompat]
+    scoring: partial
+    question: Matcha varje kommando med rätt funktion.
+    pairs:
+      - left: pwd
+        right: Visa aktuell katalog
+      - left: mkdir
+        right: Skapa katalog
+      - left: chmod
+        right: Ändra filbehörigheter
+      - left: chown
+        right: Ändra filens ägare

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "examgen"
+version = "0.1.0"
+description = "Karoshi Exam Generator – question banks and exams as YAML, exported to QTI, GIFT and Markdown."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "GPL-2.0-only"
+license-files = ["LICENSE"]
+dependencies = [
+  "PyYAML>=6.0",
+  "pydantic>=2.7",
+  "typer>=0.12",
+  "jsonschema>=4.21",
+  "markdown-it-py>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+examgen = "examgen.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/examgen"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Argument", "typer.Option"]

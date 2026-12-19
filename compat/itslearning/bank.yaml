@@ -1,0 +1,176 @@
+# Syntetisk testbank för manuell importkontroll i itslearning (se doc/compatibility.md).
+# Innehållet är påhittat och får delas; det är inte en riktig tenta.
+schema_version: 1
+
+bank:
+  id: kompat-itslearning
+  title: Kompatibilitetstest itslearning
+  language: sv-SE
+  version: "1.0.0"
+  description: En fråga eller fler per frågetyp, kodblock, specialtecken och svenska tecken.
+
+questions:
+  - id: KOMPAT-001
+    type: single_choice
+    points: 2
+    category: kompat
+    tags: [kompat]
+    question: |
+      Studera följande Bash-skript:
+
+      ```bash
+      for i in {1..5}; do
+          echo "$i"
+      done
+      ```
+
+      Hur många gånger körs kommandot `echo`?
+    options:
+      - id: a
+        text: "4"
+      - id: b
+        text: "5"
+      - id: c
+        text: "6"
+      - id: d
+        text: Oändligt antal gånger
+    correct: b
+
+  - id: KOMPAT-002
+    type: single_choice
+    points: 2
+    category: kompat
+    tags: [kompat]
+    question: Vilket alternativ innehåller specialtecken i klartext, åäö och ÅÄÖ?
+    options:
+      - id: a
+        text: 'a < b && c > d'
+      - id: b
+        text: 'Tom & Jerry säger "hej" och ''tack'''
+      - id: c
+        text: Räksmörgås med smör, ål och öl
+      - id: d
+        text: 'Sökväg: C:\Temp\fil.txt'
+    correct: c
+
+  - id: KOMPAT-003
+    type: multiple_choice
+    points: 3
+    category: kompat
+    tags: [kompat]
+    scoring: all_or_nothing
+    question: Vilka tre kommandon kan användas för att visa processer?
+    options:
+      - id: a
+        text: ps
+      - id: b
+        text: top
+      - id: c
+        text: chmod
+      - id: d
+        text: htop
+      - id: e
+        text: mkdir
+    correct: [a, b, d]
+
+  - id: KOMPAT-004
+    type: true_false
+    points: 1
+    category: kompat
+    tags: [kompat]
+    question: Användaren root har normalt UID 0.
+    correct: true
+
+  - id: KOMPAT-005
+    type: true_false
+    points: 1
+    category: kompat
+    tags: [kompat]
+    question: Kommandot `pwd` skapar en ny katalog.
+    correct: false
+
+  - id: KOMPAT-006
+    type: short_answer
+    points: 2
+    category: kompat
+    tags: [kompat]
+    question: Vilket kommando används för att skapa en katalog?
+    correct:
+      - mkdir
+    case_sensitive: true
+
+  - id: KOMPAT-007
+    type: short_answer
+    points: 2
+    category: kompat
+    tags: [kompat]
+    question: Vilket säkerhetssystem ger Red Hat-baserade distributioner obligatorisk åtkomstkontroll?
+    correct:
+      - SELinux
+      - Security-Enhanced Linux
+    case_sensitive: false
+
+  - id: KOMPAT-008
+    type: essay
+    points: 6
+    category: kompat
+    tags: [kompat]
+    question: |
+      Förklara skillnaden mellan en Linuxcontainer och en virtuell maskin.
+
+      Resonera kring operativsystemets kärna, isolering och lämpliga användningsområden.
+    assessment:
+      method: manual
+      criteria:
+        - description: Förklarar hur kärnan används.
+          points: 2
+        - description: Beskriver skillnader i isolering.
+          points: 2
+        - description: Motiverar lämpliga användningsområden.
+          points: 2
+      model_answer: |
+        En virtuell maskin kör egen kärna, medan containrar delar värdens kärna.
+
+  - id: KOMPAT-009
+    type: fill_blank
+    points: 4
+    category: kompat
+    tags: [kompat]
+    scoring: all_or_nothing
+    question: |
+      DNS använder normalt port {{port}} för namnuppslagning.
+      SSH använder port {{ssh_port}}. Kodexempel som inte är en lucka: `{{exempel}}`.
+    blanks:
+      port:
+        correct: ["53"]
+      ssh_port:
+        correct: ["22"]
+
+  - id: KOMPAT-010
+    type: matching
+    points: 4
+    category: kompat
+    tags: [kompat]
+    scoring: all_or_nothing
+    question: Matcha varje kommando med rätt funktion.
+    pairs:
+      - left: pwd
+        right: Visa aktuell katalog
+      - left: mkdir
+        right: Skapa katalog
+      - left: chmod
+        right: Ändra filbehörigheter
+      - left: chown
+        right: Ändra filens ägare
+
+  - id: KOMPAT-011
+    type: ordering
+    points: 3
+    category: kompat
+    tags: [kompat]
+    scoring: all_or_nothing
+    question: Ordna stegen för att skapa och därefter läsa en ny fil.
+    items:
+      - Skapa en tom fil med touch.
+      - Skriv innehåll i filen och spara.
+      - Visa filens innehåll med cat.
